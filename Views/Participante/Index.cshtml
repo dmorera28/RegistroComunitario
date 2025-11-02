@@ -1,0 +1,44 @@
+﻿@model IEnumerable<RegistroComunitario.Models.Participante>
+
+@{
+    ViewData["Title"] = "Lista de Participantes";
+}
+
+<h2>Participantes Registrados</h2>
+
+<a asp-action="Crear" class="btn btn-success mb-3">Nuevo Participante</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Género</th>
+            <th>Edad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Identificacion</td>
+                    <td>@p.Nombre</td>
+                    <td>@p.Apellidos</td>
+                    <td>@p.Telefono</td>
+                    <td>@p.Correo</td>
+                    <td>@p.Genero</td>
+                    <td>@p.Edad</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="7" class="text-center">No hay participantes registrados.</td></tr>
+        }
+    </tbody>
+</table>
